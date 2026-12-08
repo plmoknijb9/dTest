@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إبداع رقمي | تصميم تجريبي عصري</title>
+    
+    <!-- استدعاء خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات Tailwind لدعم الوضع الليلي والخط العربي -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        secondary: {
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans transition-colors duration-300 antialiased selection:bg-primary-500 selection:text-white">
+
+    <!-- 1. شريط التنقل العلوي المتجاوب (Responsive Navbar) -->
+    <header class="sticky top-0 z-50 backdrop-blur-lg bg-white/80 dark:bg-slate-900/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- الشعار (Logo) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-600 to-purple-600 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-primary-500/30 group-hover:scale-105 transition-transform">
+                        إ
+                    </div>
+                    <span class="text-2xl font-extrabold bg-clip-text text-transparent bg-gradient-to-l from-primary-600 to-purple-600 dark:from-primary-400 dark:to-purple-400">
+                        إبداع رقمي
+                    </span>
+                </a>
+
+                <!-- روابط التنقل للشاشات الكبيرة -->
+                <nav class="hidden md:flex items-center gap-8 font-semibold text-slate-600 dark:text-slate-300">
+                    <a href="#hero" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">الرئيسية</a>
+                    <a href="#services" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">خدماتنا</a>
+                    <a href="#portfolio" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">أعمالنا</a>
+                    <a href="#stats" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">إنجازاتنا</a>
+                    <a href="#contact" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- أزرار التحكم (الوضع الليلي + زر القائمة للهاتف) -->
+                <div class="flex items-center gap-3">
+                    <!-- زر تبديل الوضع الليلي والنهاري -->
+                    <button id="theme-toggle" aria-label="تبديل الوضع الليلي" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        <!-- أيقونة الشمس (تظهر في الوضع الليلي) -->
+                        <svg id="sun-icon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <!-- أيقونة القمر (تظهر في الوضع النهاري) -->
+                        <svg id="moon-icon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- زر ابدأ الآن للشاشات الكبيرة -->
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-bold text-white bg-primary-600 hover:bg-primary-700 shadow-md shadow-primary-500/25 transition-all hover:-translate-y-0.5">
+                        ابدأ مشروعك
+                    </a>
+
+                    <!-- زر القائمة للهواتف المحمولة -->
+                    <button id="mobile-menu-btn" aria-label="القائمة" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للهواتف المحمولة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#hero" class="block px-4 py-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">الرئيسية</a>
+            <a href="#services" class="block px-4 py-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">خدماتنا</a>
+            <a href="#portfolio" class="block px-4 py-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">أعمالنا</a>
+            <a href="#stats" class="block px-4 py-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">إنجازاتنا</a>
+            <a href="#contact" class="block px-4 py-3 rounded-xl font-semibold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20">تواصل معنا</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. القسم الرئيسي الجذاب (Hero Section) -->
+        <section id="hero" class="relative overflow-hidden pt-16 pb-24 lg:pt-28 lg:pb-36">
+            <!-- تأثيرات الإضاءة الخلفية (Gradient Blobs) -->
+            <div class="absolute top-0 right-1/4 w-96 h-96 bg-primary-500/20 dark:bg-primary-500/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-purple-500/20 dark:bg-purple-500/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- النصوص والأزرار التفاعلية -->
+                    <div class="lg:col-span-7 text-center lg:text-right space-y-8">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-800/60 text-primary-700 dark:text-primary-300 text-sm font-bold">
+                            <span class="w-2 h-2 rounded-full bg-primary-600 animate-ping"></span>
+                            <span>تصميم تجريبي متكامل لعام 2026</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight">
+                            نحول أفكارك الإبداعية إلى 
+                            <span class="bg-clip-text text-transparent bg-gradient-to-l from-primary-600 via-purple-600 to-pink-600 dark:from-primary-400 dark:via-purple-400 dark:to-pink-400">
+                                تجارب رقمية استثنائية
+                            </span>
+                        </h1>
+
+                        <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            نقدم حلول تصميم وتطوير المواقع والتطبيقات بأحدث التقنيات العالمية، مع التركيز على سرعة الأداء، جمالية الواجهات، وتجربة المستخدم السلسة على جميع الأجهزة.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-white bg-gradient-to-l from-primary-600 to-purple-600 hover:from-primary-700 hover:to-purple-700 shadow-xl shadow-primary-500/30 transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+                                <span>استكشف أعمالنا</span>
+                                <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </a>
+                            <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary-500 dark:hover:border-primary-500 shadow-sm transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+                                <span>تعرف على خدماتنا</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة بصرية تفاعلية في القسم الرئيسي -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <div class="rounded-3xl bg-gradient-to-tr from-primary-600 to-purple-600 p-1 shadow-2xl shadow-primary-500/20 transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+                                <div class="rounded-[22px] bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6">
+                                    <!-- شريط علوي يحاكي المتصفح -->
+                                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                        </div>
+                                        <span class="text-xs font-semibold text-slate-400">لوحة التحكم الذكية</span>
+                                    </div>
+
+                                    <!-- محتوى توضيحي -->
+                                    <div class="space-y-4">
+                                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 flex items-center justify-between">
+                                            <div>
+                                                <p class="text-xs text-slate-500 dark:text-slate-400">نمو الأداء الرقمي</p>
+                                                <p class="text-2xl font-black text-slate-800 dark:text-white mt-1">+248%</p>
+                                            </div>
+                                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                                </svg>
+                                            </div>
+                                        </div>
+
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div class="p-4 rounded-2xl bg-primary-50 dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800/30">
+                                                <p class="text-xs text-primary-600 dark:text-primary-400 font-bold">سرعة الاستجابة</p>
+                                                <p class="text-xl font-extrabold mt-1">99.9%</p>
+                                            </div>
+                                            <div class="p-4 rounded-2xl bg-purple-50 dark:bg-purple-900/20 border border-purple-100 dark:border-purple-800/30">
+                                                <p class="text-xs text-purple-600 dark:text-purple-400 font-bold">رضا العملاء</p>
+                                                <p class="text-xl font-extrabold mt-1">4.9 / 5</p>
+                                            </div>
+                                        </div>
+
+                                        <!-- شريط تقدم تفاعلي -->
+                                        <div class="space-y-2 pt-2">
+                                            <div class="flex justify-between text-xs font-bold">
+                                                <span>اكتمال المشروع التجريبي</span>
+                                                <span class="text-primary-600 dark:text-primary-400">100%</span>
+                                            </div>
+                                            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                                <div class="h-full bg-gradient-to-l from-primary-600 to-purple-600 w-full rounded-full"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. قسم المميزات والخدمات (Cards with Hover Effects) -->
+        <section id="services" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/60 dark:border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <span class="text-primary-600 dark:text-primary-400 font-bold text-sm tracking-wider uppercase">ماذا نقدم لك؟</span>
+                    <h2 class="text-3xl sm:text-4xl font-black">خدمات متكاملة لبناء حضورك الرقمي</h2>
+                    <p class="text-slate-600 dark:text-slate-400">نجمع بين الإبداع الفني والتقنيات الحديثة لنقدم لك حلولاً مصممة خصيصاً لتلبية طموحاتك.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- بطاقة الخدمة 1 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-primary-500 dark:hover:border-primary-500 shadow-sm hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 hover:-translate-y-2">
+                        <div class="w-14 h-14 rounded-2xl bg-primary-100 dark:bg-primary-900/40 text-primary-600 dark:text-primary-400 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary-600 group-hover:text-white transition-all duration-300">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">تصميم واجهات المستخدم (UI/UX)</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            نصمم واجهات عصرية جذابة وسهلة الاستخدام تضمن تجربة تصفح مريحة وممتعة لزوار موقعك أو تطبيقك.
+                        </p>
+                    </div>
+
+                    <!-- بطاقة الخدمة 2 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-purple-500 dark:hover:border-purple-500 shadow-sm hover:shadow-2xl hover:shadow-purple-500/10 transition-all duration-300 hover:-translate-y-2">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">تطوير المواقع المتجاوبة</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            بناء مواقع ويب سريعة ومتوافقة تماماً مع جميع أحجام الشاشات من الهواتف الذكية إلى الشاشات المكتبية الكبيرة.
+                        </p>
+                    </div>
+
+                    <!-- بطاقة الخدمة 3 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 shadow-sm hover:shadow-2xl hover:shadow-emerald-500/10 transition-all duration-300 hover:-translate-y-2">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">تحسين الأداء ومحركات البحث</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            نهتم بأدق التفاصيل التقنية لضمان سرعة تحميل فائقة وتصدر موقعك في نتائج البحث الأولى بفعالية.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. قسم معرض الأعمال التفاعلي والإحصائيات -->
+        <section id="portfolio" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div class="space-y-3">
+                        <span class="text-primary-600 dark:text-primary-400 font-bold text-sm">معرض الأعمال</span>
+                        <h2 class="text-3xl sm:text-4xl font-black">نماذج من مشاريعنا المختارة</h2>
+                    </div>
+
+                    <!-- أزرار تصفية المشاريع التفاعلية -->
+                    <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl font-bold text-sm bg-primary-600 text-white shadow-md shadow-primary-500/20 transition-all">
+                            الكل
+                        </button>
+                        <button data-filter="web" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-primary-500 transition-all">
+                            مواقع ويب
+                        </button>
+                        <button data-filter="app" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-primary-500 transition-all">
+                            تطبيقات ذكية
+                        </button>
+                        <button data-filter="brand" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-primary-500 transition-all">
+                            هوية بصرية
+                        </button>
+                    </div>
+                </div>
+
+                <!-- شبكة المشاريع -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                    <!-- مشروع 1 -->
+                    <div class="portfolio-item group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300" data-category="web">
+                        <div class="relative overflow-hidden aspect-video bg-slate-200 dark:bg-slate-800">
+                            <img src="https://placehold.co/600x400/4f46e5/ffffff?text=منصة+تجارة+إلكترونية" onerror="this.src='https://placehold.co/600x400/334155/ffffff?text=مشروع+ويب'" alt="منصة تجارة إلكترونية" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                                <span class="px-3 py-1 rounded-lg bg-primary-600 text-white text-xs font-bold">مواقع ويب</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">متجر آفاق للتجارة الإلكترونية</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">تصميم وتطوير متجر إلكتروني متكامل مع بوابات دفع حديثة ولوحة تحكم ذكية.</p>
+                        </div>
+                    </div>
+
+                    <!-- مشروع 2 -->
+                    <div class="portfolio-item group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300" data-category="app">
+                        <div class="relative overflow-hidden aspect-video bg-slate-200 dark:bg-slate-800">
+                            <img src="https://placehold.co/600x400/7c3aed/ffffff?text=تطبيق+إدارة+المهام" onerror="this.src='https://placehold.co/600x400/334155/ffffff?text=تطبيق+ذكي'" alt="تطبيق إدارة المهام" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                                <span class="px-3 py-1 rounded-lg bg-purple-600 text-white text-xs font-bold">تطبيقات ذكية</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">تطبيق إنجاز لإدارة الفرق</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">تطبيق جوال لتنظيم المهام اليومية ومتابعة إنتاجية فرق العمل عن بُعد.</p>
+                        </div>
+                    </div>
+
+                    <!-- مشروع 3 -->
+                    <div class="portfolio-item group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300" data-category="brand">
+                        <div class="relative overflow-hidden aspect-video bg-slate-200 dark:bg-slate-800">
+                            <img src="https://placehold.co/600x400/059669/ffffff?text=هوية+بصرية+متكاملة" onerror="this.src='https://placehold.co/600x400/334155/ffffff?text=هوية+بصرية'" alt="هوية بصرية" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                                <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">هوية بصرية</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">هوية شركة واحة التقنية</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">ابتكار الشعار ودليل الهوية البصرية الكامل والمطبوعات الرسمية للشركة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شريط الإحصائيات -->
+                <div id="stats" class="mt-20 rounded-3xl bg-gradient-to-l from-primary-600 to-purple-700 p-8 sm:p-12 text-white shadow-2xl shadow-primary-500/20">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                        <div class="space-y-2">
+                            <p class="text-3xl sm:text-5xl font-black">+150</p>
+                            <p class="text-primary-100 font-semibold text-sm sm:text-base">مشروع مكتمل بنجاح</p>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-3xl sm:text-5xl font-black">+85</p>
+                            <p class="text-primary-100 font-semibold text-sm sm:text-base">عميل سعيد حول العالم</p>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-3xl sm:text-5xl font-black">+7</p>
+                            <p class="text-primary-100 font-semibold text-sm sm:text-base">سنوات من الخبرة الرقمية</p>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-3xl sm:text-5xl font-black">24/7</p>
+                            <p class="text-primary-100 font-semibold text-sm sm:text-base">دعم فني متواصل</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. قسم نموذج التواصل التفاعلي -->
+        <section id="contact" class="py-20 bg-white dark:bg-slate-900/50 border-t border-slate-200/60 dark:border-slate-800/60">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center space-y-4 mb-12">
+                    <span class="text-primary-600 dark:text-primary-400 font-bold text-sm">تواصل معنا</span>
+                    <h2 class="text-3xl sm:text-4xl font-black">هل لديك فكرة مشروع؟ لنبدأ العمل معاً</h2>
+                    <p class="text-slate-600 dark:text-slate-400">املأ النموذج أدناه وسيتواصل معك فريقنا في أقرب وقت ممكن.</p>
+                </div>
+
+                <div class="rounded-3xl bg-slate-50 dark:bg-slate-900 p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-lg">
+                    
+                    <!-- رسالة التأكيد الفورية (مخفية افتراضياً) -->
+                    <div id="form-success-msg" class="hidden mb-8 p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-base">تم إرسال رسالتك بنجاح!</h4>
+                                <p class="text-sm opacity-90">شكراً لتواصلك معنا، سنقوم بالرد عليك خلال 24 ساعة.</p>
+                            </div>
+                        </div>
+                        <button type="button" id="close-msg-btn" class="p-2 hover:bg-emerald-200/50 dark:hover:bg-emerald-800/50 rounded-lg transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- النموذج -->
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-bold mb-2">الاسم الكامل</label>
+                                <input type="text" id="name" required placeholder="أدخل اسمك الكريم" class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-bold mb-2">البريد الإلكتروني</label>
+                                <input type="email" id="email" required placeholder="example@domain.com" class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="service-type" class="block text-sm font-bold mb-2">نوع الخدمة المطلوبة</label>
+                            <select id="service-type" class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                                <option value="web">تصميم وتطوير موقع إلكتروني</option>
+                                <option value="ui">تصميم واجهات وتجربة مستخدم (UI/UX)</option>
+                                <option value="brand">تصميم هوية بصرية متكاملة</option>
+                                <option value="other">استشارة تقنية أو مشروع خاص</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-bold mb-2">تفاصيل الرسالة</label>
+                            <textarea id="message" rows="4" required placeholder="حدثنا عن فكرة مشروعك ومتطلباتك..." class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl font-bold text-white bg-gradient-to-l from-primary-600 to-purple-600 hover:from-primary-700 hover:to-purple-700 shadow-lg shadow-primary-500/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>إرسال الرسالة الآن</span>
+                            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. تذييل الصفحة (Footer) -->
+    <footer class="bg-slate-900 text-slate-300 py-14 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                <!-- نبذة عن الموقع -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-primary-600 flex items-center justify-center text-white font-black text-lg">
+                            إ
+                        </div>
+                        <span class="text-xl font-extrabold text-white">إبداع رقمي</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed max-w-sm">
+                        نموذج تصميم تجريبي عصري باللغة العربية يجمع بين جمال التصميم وسلاسة التفاعل، مبني باستخدام HTML5 و Tailwind CSS.
+                    </p>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold text-lg">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#hero" class="hover:text-primary-400 transition-colors">الرئيسية</a></li>
+                        <li><a href="#services" class="hover:text-primary-400 transition-colors">خدماتنا ومميزاتنا</a></li>
+                        <li><a href="#portfolio" class="hover:text-primary-400 transition-colors">معرض الأعمال</a></li>
+                        <li><a href="#contact" class="hover:text-primary-400 transition-colors">تواصل معنا</a></li>
+                    </ul>
+                </div>
+
+                <!-- تواصل ومواقع اجتماعية -->
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold text-lg">تابعنا على المنصات</h4>
+                    <p class="text-slate-400 text-sm">ابقَ على اطلاع بأحدث أعمالنا وتصاميمنا التجريبية.</p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#contact" aria-label="منصة X" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-primary-600 text-white flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#contact" aria-label="لينكد إن" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-primary-600 text-white flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                        </a>
+                        <a href="#contact" aria-label="جيت هب" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-primary-600 text-white flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-sm text-slate-500">
+                <p>© 2026 إبداع رقمي. جميع الحقوق محفوظة — تصميم تجريبي متكامل.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- أكواد JavaScript للتفاعلية -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. إدارة الوضع الليلي والنهاري (Dark/Light Mode)
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+
+            // التحقق من التفضيل المحفوظ أو تفضيل النظام
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlElement.classList.add('dark');
+            } else {
+                htmlElement.classList.remove('dark');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                if (htmlElement.classList.contains('dark')) {
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            // 2. إدارة القائمة المنسدلة للهواتف المحمولة
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // إغلاق القائمة تلقائياً عند النقر على أي رابط
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 3. تصفية معرض الأعمال التفاعلي (Portfolio Filter)
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // تحديث مظهر الأزرار النشطة
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-primary-600', 'text-white', 'shadow-md', 'shadow-primary-500/20');
+                        b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                    });
+                    btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                    btn.classList.add('bg-primary-600', 'text-white', 'shadow-md', 'shadow-primary-500/20');
+
+                    // تصفية البطاقات
+                    const filterValue = btn.getAttribute('data-filter');
+                    portfolioItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.classList.remove('hidden');
+                        } else {
+                            item.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 4. معالجة نموذج التواصل وإظهار رسالة التأكيد الفورية
+            const contactForm = document.getElementById('contact-form');
+            const successMsg = document.getElementById('form-success-msg');
+            const closeMsgBtn = document.getElementById('close-msg-btn');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // إظهار رسالة النجاح
+                successMsg.classList.remove('hidden');
+                // إعادة تعيين حقول النموذج
+                contactForm.reset();
+                // التمرير بلطف إلى رسالة التأكيد
+                successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            closeMsgBtn.addEventListener('click', () => {
+                successMsg.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
